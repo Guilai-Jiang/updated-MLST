@@ -62,11 +62,6 @@ updated-mlst -q genome.fna.gz -p sample -o results -n 8
 | `-n, --n_thread` | threads (default 8) |
 | `--db` | database directory |
 
-The desktop interface is available on systems with Tkinter:
-
-```bash
-updated-mlst --gui
-```
 
 Batch runs and reports:
 

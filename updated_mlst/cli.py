@@ -69,7 +69,6 @@ def _apply_config(config_path, n_thread, min_call_rate):
 @click.option('--db', default=None,
               help='Database directory. Defaults to $UPDATED_MLST_DB, the conda '
                    'share directory, or ./db next to the source checkout.')
-@click.option('--gui', is_flag=True, help='Launch the desktop interface.')
 @click.option('--batch', 'batch_sheet', default=None,
               help='Run a batch from a TSV/CSV sample sheet.')
 @click.option('--workers', default=2, type=int,
@@ -93,14 +92,9 @@ def _apply_config(config_path, n_thread, min_call_rate):
 @click.option('--dry-run', is_flag=True, help='Print the resolved command and exit.')
 @click.option('--verbose', is_flag=True, help='Print debug messages.')
 @click.version_option(__version__, prog_name='updated-mlst')
-def main(query, prefix, outdir, n_thread, db, gui, batch_sheet, workers, resume,
+def main(query, prefix, outdir, n_thread, db, batch_sheet, workers, resume,
          validate_db, report_dir, html_out, tsv_out, config_path, log_path,
          min_call_rate, cluster_threshold, dry_run, verbose):
-    if gui:
-        from .gui import main as gui_main
-        gui_main()
-        return
-
     cfg = _apply_config(config_path, n_thread, min_call_rate)
     logger = get_logger('updated_mlst', log_path, verbose)
 
