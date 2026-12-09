@@ -62,12 +62,31 @@ updated-mlst -q genome.fna.gz -p sample -o results -n 8
 | `-n, --n_thread` | threads (default 8) |
 | `--db` | database directory |
 
+The desktop interface is available on systems with Tkinter:
+
+```bash
+updated-mlst --gui
+```
+
+Batch runs and reports:
+
+```bash
+updated-mlst --batch samples.tsv -o batch_out -n 8
+updated-mlst --report batch_out
+updated-mlst --validate-db --db ~/updated-mlst-db
+```
+
 ## Output
 
 | File | Content |
 |---|---|
 | `*.alleles.profile` | md5 allele profile, one column per locus (GrapeTree compatible) |
 | `*.summary.txt` | reference genome, allelic distance, HC6, HC650 |
+| `profile_matrix.tsv` | merged allele matrix for a batch |
+| `distance.tsv` | nearest and mean allelic distance per sample |
+| `clusters.tsv` | single-linkage clusters at the chosen threshold |
+| `locus_quality.tsv` | call rate and missing counts per locus |
+| `report.html` | batch summary, QC, clusters and low-call loci |
 
 ## License
 
